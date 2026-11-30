@@ -1,0 +1,56 @@
+name: Update recently merged PRs
+
+on:
+  schedule:
+    # every Sunday 00:00 UTC
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regenerate RECENTLY MERGED block
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 <<'PY'
+          import json
+          import pathlib
+          import re
+          import subprocess
+
+          out = subprocess.run(
+              ["gh", "search", "prs", "--author", "TiantianYZJ", "--merged",
+               "--limit", "5", "--json", "number,title,url,repository"],
+              capture_output=True, text=True, check=True,
+          )
+          prs = json.loads(out.stdout)
+          lines = [
+              f"- [{pr['repository']['nameWithOwner']}#{pr['number']}]({pr['url']}) — {pr['title']}"
+              for pr in prs
+          ] or ["_No merged PRs yet._"]
+          block = "\n".join(lines)
+
+          path = pathlib.Path("README.md")
+          text = path.read_text(encoding="utf-8")
+          text = re.sub(
+              r"(<!-- RECENTLY-MERGED:START -->).*?(<!-- RECENTLY-MERGED:END -->)",
+              lambda m: f"{m.group(1)}\n{block}\n{m.group(2)}",
+              text,
+              flags=re.S,
+          )
+          path.write_text(text, encoding="utf-8")
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet && echo "no changes" || { git commit -m "chore: update recently merged PRs"; git push; }
