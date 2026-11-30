@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="200" viewBox="0 0 1000 200" role="img" aria-label="TiantianYZJ terminal banner">
+  <rect width="1000" height="200" rx="12" fill="#f6f8fa"/>
+  <rect x="56" y="46" width="4" height="108" rx="2" fill="#1a7f37"/>
+  <g font-family="ui-monospace, 'Cascadia Code', SFMono-Regular, Menlo, Consolas, monospace" font-size="22">
+    <text x="84" y="78"><tspan fill="#1a7f37">tiantian@peyt</tspan><tspan fill="#6e7781"> ~ % </tspan><tspan fill="#1f2328">whoami</tspan></text>
+    <text x="84" y="116" fill="#1f2328">co-founder @ PEYT Studio · tauri / rust / ts</text>
+    <text x="84" y="154"><tspan fill="#1a7f37">tiantian@peyt</tspan><tspan fill="#6e7781"> ~ % </tspan><tspan fill="#1a7f37">█</tspan></text>
+  </g>
+</svg>
