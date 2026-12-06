@@ -31,6 +31,7 @@ open source collective building end-to-end encrypted collaboration tools (AGPL-3
 **RECENTLY MERGED**
 
 <!-- RECENTLY-MERGED:START -->
+- [cybersemics/em#6431](https://github.com/cybersemics/em/pull/6431) — Opt out of full-page machine translation to prevent removeChild crash
 - [cybersemics/em#6400](https://github.com/cybersemics/em/pull/6400) — fix(note): name deleting an empty note in the undo alert
 - [NoWint/PleaseEnterYourTextCommunity#7](https://github.com/NoWint/PleaseEnterYourTextCommunity/pull/7) — style(ui): 聊天页视觉四波改造 — 清场/图标/token/动效 + 浮层关闭交互
 - [NoWint/PleaseEnterYourTextCommunity#6](https://github.com/NoWint/PleaseEnterYourTextCommunity/pull/6) — feat: Windows 适配、PEYT 品牌化与 WhatsApp 式聊天区重构
